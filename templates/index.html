@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ConsumeSafe</title>
+<style>
+  :root { --vert:#15803d; --rouge:#b91c1c; --gris:#f3f4f6; --texte:#111827; }
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, sans-serif; margin:0; color:var(--texte); background:#fafafa; }
+  header { background:var(--vert); color:#fff; padding:24px 16px; text-align:center; }
+  header h1 { margin:0 0 4px; }
+  main { max-width:900px; margin:0 auto; padding:16px; }
+  form.recherche { display:flex; gap:8px; flex-wrap:wrap; margin:16px 0; }
+  input[type=text] { flex:1; min-width:200px; padding:12px; font-size:1rem; border:1px solid #ccc; border-radius:8px; }
+  button { padding:12px 20px; font-size:1rem; background:var(--vert); color:#fff; border:0; border-radius:8px; cursor:pointer; }
+  select { padding:12px; border-radius:8px; border:1px solid #ccc; }
+  .carte { background:#fff; border:1px solid #e5e7eb; border-left:6px solid var(--rouge); border-radius:8px; padding:14px 16px; margin:12px 0; }
+  .carte h3 { margin:0 0 6px; }
+  .tag { display:inline-block; background:var(--gris); border-radius:99px; padding:2px 10px; font-size:.8rem; margin-right:4px; }
+  .alt { color:var(--vert); font-weight:600; }
+  .alerte { background:#fef2f2; border:1px solid #fecaca; color:var(--rouge); padding:12px; border-radius:8px; margin:12px 0; }
+  .ok { background:#f0fdf4; border:1px solid #bbf7d0; color:var(--vert); padding:12px; border-radius:8px; margin:12px 0; }
+  .avertissement { font-size:.85rem; color:#555; background:var(--gris); padding:12px; border-radius:8px; margin-top:32px; }
+  h2 { margin-top:32px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>ConsumeSafe</h1>
+  <div>Vérifiez un produit et découvrez des alternatives tunisiennes</div>
+</header>
+<main>
+  <form class="recherche" method="get" action="/">
+    <input type="text" name="q" value="{{ q }}" placeholder="Nom du produit, de la marque ou code-barres" autofocus>
+    <button type="submit">Vérifier</button>
+  </form>
+
+  {% if q %}
+    {% if israel %}
+      <div class="alerte"><b>⚠ Code-barres commençant par 729 :</b> ce préfixe correspond à une origine israélienne.</div>
+    {% endif %}
+    {% if resultats %}
+      <div class="alerte"><b>⚠ « {{ q }} » figure dans la liste de boycott.</b></div>
+      {% for p in resultats %}
+        <div class="carte">
+          <h3>{{ p.nom }}</h3>
+          <span class="tag">{{ p.categorie }}</span>
+          <p>{{ p.raison }}</p>
+          <p>Marques concernées : {{ p.marques | join(", ") }}</p>
+          <p class="alt">✅ Alternatives : {{ p.alternatives | join(", ") }}</p>
+        </div>
+      {% endfor %}
+    {% elif not israel %}
+      <div class="ok">✅ « {{ q }} » n'a pas été trouvé dans notre liste. Cela ne garantit pas qu'il soit exempt de tout appel au boycott.</div>
+    {% endif %}
+  {% endif %}
+
+  <h2>Liste complète ({{ total }} entrées)</h2>
+  <form method="get" action="/" class="recherche">
+    <select name="categorie" onchange="this.form.submit()">
+      <option value="">Toutes les catégories</option>
+      {% for c in categories %}
+        <option value="{{ c }}" {% if c == categorie %}selected{% endif %}>{{ c }}</option>
+      {% endfor %}
+    </select>
+  </form>
+
+  {% for p in liste %}
+    <div class="carte">
+      <h3>{{ p.nom }}</h3>
+      <span class="tag">{{ p.categorie }}</span>
+      <p>{{ p.raison }}</p>
+      <p>Marques : {{ p.marques | join(", ") }}</p>
+      <p class="alt">Alternatives : {{ p.alternatives | join(", ") }}</p>
+    </div>
+  {% endfor %}
+
+  <div class="avertissement">
+    <b>À savoir :</b> il n'existe pas de liste officielle unique. Cette liste indicative s'appuie sur des appels au boycott
+    (mouvement BDS et campagnes populaires) et peut évoluer. Les alternatives tunisiennes sont à vérifier vous-même.
+    Sources : <a href="https://bdsmovement.net/get-involved/what-to-boycott">bdsmovement.net</a>,
+    <a href="https://www.ethicalconsumer.org/ethical-campaigns-boycotts/palestine-boycott-list">Ethical Consumer</a>.
+  </div>
+</main>
+</body>
+</html>
