@@ -7,9 +7,17 @@ from flask import Flask, jsonify, render_template, request
 
 app = Flask(__name__)
 
-DATA_FILE = Path(__file__).parent / "produits.json"
-with open(DATA_FILE, encoding="utf-8-sig") as f:
-    PRODUITS = json.load(f)
+BASE = Path(__file__).parent
+NIVEAU_ONU = "Base de données ONU (colonies)"
+
+
+def charger(nom_fichier):
+    with open(BASE / nom_fichier, encoding="utf-8-sig") as f:
+        return json.load(f)
+
+
+# Liste principale (BDS + campagnes populaires) puis base de données de l'ONU
+PRODUITS = charger("produits.json") + charger("base_onu.json")
 
 
 def normaliser(texte):
@@ -41,20 +49,32 @@ def code_barres_israelien(requete):
 def index():
     q = request.args.get("q", "").strip()
     categorie = request.args.get("categorie", "").strip()
+    niveau = request.args.get("niveau", "").strip()
     categories = sorted({p["categorie"] for p in PRODUITS})
+    niveaux = sorted({p["niveau"] for p in PRODUITS})
 
     resultats = rechercher(q) if q else []
-    liste = [p for p in PRODUITS if not categorie or p["categorie"] == categorie]
+    liste = [
+        p for p in PRODUITS
+        if (not categorie or p["categorie"] == categorie)
+        and (not niveau or p["niveau"] == niveau)
+        # La base ONU (208 entrées) n'est affichée que si on la demande
+        and (niveau == NIVEAU_ONU or p["niveau"] != NIVEAU_ONU)
+    ]
 
     return render_template(
         "index.html",
         q=q,
         categorie=categorie,
+        niveau=niveau,
         categories=categories,
+        niveaux=niveaux,
         resultats=resultats,
         liste=sorted(liste, key=lambda p: p["nom"].lower()),
         israel=code_barres_israelien(q) if q else False,
         total=len(PRODUITS),
+        total_onu=sum(1 for p in PRODUITS if p["niveau"] == NIVEAU_ONU),
+        niveau_onu=NIVEAU_ONU,
     )
 
 

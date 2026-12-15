@@ -1,31 +1,669 @@
 [
-  {"nom":"Coca-Cola","categorie":"Boissons","marques":["Coca-Cola","Coca","Coke","Fanta","Sprite","Minute Maid","Powerade"],"raison":"Visée par des campagnes de boycott liées au conflit israélo-palestinien.","alternatives":["Boga","Selecto"]},
-  {"nom":"PepsiCo","categorie":"Boissons","marques":["Pepsi","7Up","Mirinda","Lay's","Doritos","Quaker","Tropicana","Gatorade"],"raison":"Citée dans les listes populaires de boycott (inclut SodaStream, rachetée par PepsiCo).","alternatives":["Boga","Selecto"]},
-  {"nom":"SodaStream","categorie":"Boissons","marques":["SodaStream"],"raison":"Marque israélienne rachetée par PepsiCo, ciblée par les campagnes de boycott.","alternatives":["Boissons tunisiennes en bouteille"]},
-  {"nom":"Danone","categorie":"Eaux et produits laitiers","marques":["Danone","Evian","Volvic","Actimel","Activia","Danette","Badoit"],"raison":"Citée dans les listes de boycott diffusées dans plusieurs pays.","alternatives":["Vitalait","Safia","Marwa"]},
-  {"nom":"Nestlé","categorie":"Alimentation","marques":["Nestlé","Nestle","Nescafé","Nescafe","Nespresso","KitKat","Maggi","Nido","Cerelac","Perrier","Vittel","Purina"],"raison":"Citée dans les listes de boycott (BDS et campagnes populaires).","alternatives":["Café Mahmoud","Café Chaâbane","Café Ben Yedder","Saïda","Bimo"]},
-  {"nom":"Mondelez","categorie":"Alimentation","marques":["Mondelez","Oreo","Milka","Toblerone","Cadbury","Lu","Prince"],"raison":"Citée dans les listes populaires de boycott.","alternatives":["Saïda","Bimo"]},
-  {"nom":"Unilever","categorie":"Hygiène et entretien","marques":["Unilever","Lipton","Knorr","Dove","Axe","Rexona","Omo","Signal","Lifebuoy","Magnum"],"raison":"Citée dans les listes populaires de boycott.","alternatives":["Produits d'hygiène et d'entretien tunisiens"]},
-  {"nom":"Procter & Gamble","categorie":"Hygiène et entretien","marques":["Procter & Gamble","P&G","Pampers","Ariel","Always","Gillette","Pantene","Head & Shoulders","Oral-B","Tide","Fairy"],"raison":"Pampers et d'autres marques du groupe sont citées dans des appels au boycott.","alternatives":["Marques tunisiennes ou marques distributeur"]},
-  {"nom":"L'Oréal","categorie":"Cosmétiques","marques":["L'Oréal","Loreal","Garnier","Maybelline","Lancôme","NYX","Kiehl's","La Roche-Posay","Vichy"],"raison":"Citée dans les listes de boycott.","alternatives":["Cosmétiques et savons artisanaux tunisiens"]},
-  {"nom":"Ahava","categorie":"Cosmétiques","marques":["Ahava"],"raison":"Accusée d'être liée à des colonies israéliennes illégales.","alternatives":["Cosmétiques et savons artisanaux tunisiens"]},
-  {"nom":"McDonald's","categorie":"Restauration rapide","marques":["McDonald's","McDonalds","Mc Do","McDo"],"raison":"Visée par des campagnes de boycott liées à la guerre à Gaza.","alternatives":["Restaurants et fast-foods tunisiens locaux"]},
-  {"nom":"Starbucks","categorie":"Restauration rapide","marques":["Starbucks"],"raison":"Visée par des campagnes de boycott dans plusieurs pays.","alternatives":["Cafés tunisiens locaux"]},
-  {"nom":"KFC","categorie":"Restauration rapide","marques":["KFC","Kentucky Fried Chicken"],"raison":"Visée par des campagnes de boycott dans plusieurs pays.","alternatives":["Restaurants et fast-foods tunisiens locaux"]},
-  {"nom":"Pizza Hut","categorie":"Restauration rapide","marques":["Pizza Hut"],"raison":"Visée par des campagnes de boycott dans plusieurs pays.","alternatives":["Pizzerias tunisiennes locales"]},
-  {"nom":"Domino's Pizza","categorie":"Restauration rapide","marques":["Domino's","Dominos"],"raison":"Visée par des campagnes de boycott dans plusieurs pays.","alternatives":["Pizzerias tunisiennes locales"]},
-  {"nom":"Papa John's","categorie":"Restauration rapide","marques":["Papa John's","Papa Johns"],"raison":"Citée dans la liste d'appels au boycott.","alternatives":["Pizzerias tunisiennes locales"]},
-  {"nom":"Burger King","categorie":"Restauration rapide","marques":["Burger King"],"raison":"Citée dans les listes d'appels au boycott.","alternatives":["Restaurants et fast-foods tunisiens locaux"]},
-  {"nom":"Carrefour","categorie":"Distribution","marques":["Carrefour"],"raison":"Visée par des appels au boycott pour ses partenariats en Israël.","alternatives":["Aziza","Magasin Général","Monoprix"]},
-  {"nom":"Zara (Inditex)","categorie":"Mode","marques":["Zara","Inditex","Bershka","Pull&Bear","Massimo Dutti","Stradivarius"],"raison":"Citée dans les listes de boycott.","alternatives":["Marques et créateurs tunisiens de prêt-à-porter"]},
-  {"nom":"H&M","categorie":"Mode","marques":["H&M","HM"],"raison":"Citée dans les listes de boycott.","alternatives":["Marques et créateurs tunisiens de prêt-à-porter"]},
-  {"nom":"Puma","categorie":"Sport","marques":["Puma"],"raison":"Ciblée pour son parrainage de la fédération israélienne de football.","alternatives":["Autres marques de sport non ciblées"]},
-  {"nom":"Reebok","categorie":"Sport","marques":["Reebok"],"raison":"Visée par une campagne de boycott liée à des opérations en Israël.","alternatives":["Autres marques de sport non ciblées"]},
-  {"nom":"HP","categorie":"Technologie","marques":["HP","Hewlett-Packard","HP Inc"],"raison":"Ciblée par le mouvement BDS pour la fourniture de technologies utilisées par l'armée et l'administration israéliennes.","alternatives":["Autres marques informatiques"]},
-  {"nom":"Siemens","categorie":"Technologie","marques":["Siemens"],"raison":"Ciblée par le mouvement BDS pour sa participation à des projets d'infrastructure en Israël.","alternatives":["Autres marques d'électroménager et d'équipement"]},
-  {"nom":"Wix","categorie":"Technologie","marques":["Wix"],"raison":"Entreprise israélienne citée dans les listes de boycott.","alternatives":["Autres constructeurs de sites web"]},
-  {"nom":"Booking.com","categorie":"Voyage","marques":["Booking","Booking.com"],"raison":"Appel du comité BDS : propose des locations dans des colonies israéliennes.","alternatives":["Réservation directe auprès d'hôtels tunisiens","Agences de voyage tunisiennes"]},
-  {"nom":"Airbnb","categorie":"Voyage","marques":["Airbnb"],"raison":"Citée dans les appels au boycott pour des locations dans des colonies.","alternatives":["Réservation directe auprès d'hôtels tunisiens"]},
-  {"nom":"AXA","categorie":"Assurance","marques":["AXA"],"raison":"Accusée d'investissements liés à des colonies israéliennes.","alternatives":["STAR","COMAR","GAT Assurances"]},
-  {"nom":"Barclays","categorie":"Banque","marques":["Barclays"],"raison":"Citée dans les appels au boycott pour ses investissements.","alternatives":["Banques tunisiennes"]}
+ {
+  "nom": "Chevron",
+  "categorie": "Énergie",
+  "niveau": "BDS – priorité consommateur",
+  "marques": [
+   "Chevron",
+   "Caltex",
+   "Texaco"
+  ],
+  "raison": "Selon le BDS : principale société qui extrait le gaz revendiqué par Israël en Méditerranée orientale.",
+  "alternatives": [
+   "Agil",
+   "Autres stations tunisiennes"
+  ]
+ },
+ {
+  "nom": "Intel",
+  "categorie": "Technologie",
+  "niveau": "BDS – priorité consommateur",
+  "marques": [
+   "Intel"
+  ],
+  "raison": "Selon le BDS : plus grand investisseur étranger en Israël depuis des décennies (usine de Kiryat Gat).",
+  "alternatives": [
+   "Tunisianet",
+   "MyTek",
+   "Logiciels libres (Linux, LibreOffice)"
+  ]
+ },
+ {
+  "nom": "Dell",
+  "categorie": "Technologie",
+  "niveau": "BDS – priorité consommateur",
+  "marques": [
+   "Dell",
+   "Dell Technologies",
+   "Alienware"
+  ],
+  "raison": "Selon le BDS : fournit serveurs et services à l'armée israélienne (contrat de 150 M$ en 2023).",
+  "alternatives": [
+   "Tunisianet",
+   "MyTek",
+   "Logiciels libres (Linux, LibreOffice)"
+  ]
+ },
+ {
+  "nom": "Siemens",
+  "categorie": "Technologie",
+  "niveau": "BDS – priorité consommateur",
+  "marques": [
+   "Siemens"
+  ],
+  "raison": "Selon le BDS : maître d'œuvre du câble électrique Euro-Asia Interconnector reliant les colonies à l'Europe.",
+  "alternatives": [
+   "Autres marques d'électroménager"
+  ]
+ },
+ {
+  "nom": "HP",
+  "categorie": "Technologie",
+  "niveau": "BDS – priorité consommateur",
+  "marques": [
+   "HP",
+   "Hewlett-Packard",
+   "HP Inc",
+   "HPE",
+   "Hewlett Packard Enterprise"
+  ],
+  "raison": "Selon le BDS : fournit des technologies au gouvernement, à l'armée, aux prisons et à la police israéliens.",
+  "alternatives": [
+   "Tunisianet",
+   "MyTek",
+   "Logiciels libres (Linux, LibreOffice)"
+  ]
+ },
+ {
+  "nom": "Microsoft",
+  "categorie": "Technologie",
+  "niveau": "BDS – priorité consommateur",
+  "marques": [
+   "Microsoft",
+   "Azure",
+   "Xbox",
+   "Windows",
+   "Office",
+   "LinkedIn",
+   "GitHub"
+  ],
+  "raison": "Selon le BDS : fournit cloud et IA à l'armée israélienne. Appel au boycott quand des alternatives existent (dont Xbox).",
+  "alternatives": [
+   "Linux",
+   "LibreOffice"
+  ]
+ },
+ {
+  "nom": "Carrefour",
+  "categorie": "Distribution",
+  "niveau": "BDS – priorité consommateur",
+  "marques": [
+   "Carrefour"
+  ],
+  "raison": "Selon le BDS : partenariat franchisé avec des sociétés actives dans les colonies israéliennes.",
+  "alternatives": [
+   "Aziza",
+   "Magasin Général",
+   "Monoprix"
+  ]
+ },
+ {
+  "nom": "AXA",
+  "categorie": "Assurance",
+  "niveau": "BDS – priorité consommateur",
+  "marques": [
+   "AXA"
+  ],
+  "raison": "Selon le BDS : détient des participations dans des entreprises d'armement liées aux attaques sur Gaza.",
+  "alternatives": [
+   "STAR",
+   "COMAR",
+   "GAT Assurances"
+  ]
+ },
+ {
+  "nom": "Reebok",
+  "categorie": "Sport",
+  "niveau": "BDS – priorité consommateur",
+  "marques": [
+   "Reebok"
+  ],
+  "raison": "Selon le BDS : sponsor de la fédération israélienne de football, dont les équipes incluent des colonies.",
+  "alternatives": [
+   "Autres marques de sport non ciblées"
+  ]
+ },
+ {
+  "nom": "Disney+ / Marvel",
+  "categorie": "Divertissement",
+  "niveau": "BDS – priorité consommateur",
+  "marques": [
+   "Disney",
+   "Disney+",
+   "Marvel",
+   "Pixar"
+  ],
+  "raison": "Selon le BDS : accusée de promouvoir la propagande israélienne via ses productions.",
+  "alternatives": [
+   "Autres plateformes et chaînes"
+  ]
+ },
+ {
+  "nom": "Teva",
+  "categorie": "Pharmacie",
+  "niveau": "BDS – priorité consommateur",
+  "marques": [
+   "Teva"
+  ],
+  "raison": "Entreprise israélienne de médicaments génériques, ciblée par le BDS.",
+  "alternatives": [
+   "Génériques tunisiens (Adwya, Medis, Siphat)"
+  ]
+ },
+ {
+  "nom": "SodaStream",
+  "categorie": "Boissons",
+  "niveau": "BDS – priorité consommateur",
+  "marques": [
+   "SodaStream"
+  ],
+  "raison": "Selon le BDS : complicité dans le déplacement de communautés bédouines du Naqab.",
+  "alternatives": [
+   "Boga",
+   "Selecto"
+  ]
+ },
+ {
+  "nom": "RE/MAX",
+  "categorie": "Immobilier",
+  "niveau": "BDS – priorité consommateur",
+  "marques": [
+   "RE/MAX",
+   "Remax"
+  ],
+  "raison": "Selon le BDS : vend des biens dans les colonies israéliennes. Également listée dans la base de données de l'ONU (colonies).",
+  "alternatives": [
+   "Agences immobilières tunisiennes"
+  ]
+ },
+ {
+  "nom": "Produits israéliens",
+  "categorie": "Alimentation",
+  "niveau": "BDS – priorité consommateur",
+  "marques": [
+   "Produit d'Israël",
+   "Product of Israel",
+   "Israël",
+   "Israel",
+   "Dattes Medjool israéliennes"
+  ],
+  "raison": "Le BDS appelle à boycotter fruits, légumes et vins israéliens, souvent issus des colonies.",
+  "alternatives": [
+   "Dattes Deglet Nour",
+   "Huile d'olive tunisienne",
+   "Produits agricoles tunisiens"
+  ]
+ },
+ {
+  "nom": "Moroccanoil",
+  "categorie": "Cosmétiques",
+  "niveau": "BDS – priorité consommateur",
+  "marques": [
+   "Moroccanoil"
+  ],
+  "raison": "Entreprise israélienne citée dans les guides de boycott (CJPME).",
+  "alternatives": [
+   "Huiles et cosmétiques artisanaux tunisiens"
+  ]
+ },
+ {
+  "nom": "Keter",
+  "categorie": "Maison",
+  "niveau": "BDS – priorité consommateur",
+  "marques": [
+   "Keter",
+   "Black & Decker Keter"
+  ],
+  "raison": "Fabricant israélien cité dans les guides de boycott (CJPME).",
+  "alternatives": [
+   "Mobilier et rangement tunisiens"
+  ]
+ },
+ {
+  "nom": "McDonald's",
+  "categorie": "Restauration rapide",
+  "niveau": "BDS – boycott populaire soutenu",
+  "marques": [
+   "McDonald's",
+   "McDonalds",
+   "Mc Do",
+   "McDo"
+  ],
+  "raison": "Selon le BDS : sa franchise en Israël a offert des repas gratuits aux soldats.",
+  "alternatives": [
+   "Restaurants et fast-foods tunisiens locaux"
+  ]
+ },
+ {
+  "nom": "Coca-Cola",
+  "categorie": "Boissons",
+  "niveau": "BDS – boycott populaire soutenu",
+  "marques": [
+   "Coca-Cola",
+   "Coca",
+   "Coke",
+   "Fanta",
+   "Sprite",
+   "Minute Maid",
+   "Powerade",
+   "Schweppes"
+  ],
+  "raison": "Boycott populaire soutenu par le BDS.",
+  "alternatives": [
+   "Boga",
+   "Selecto"
+  ]
+ },
+ {
+  "nom": "Burger King",
+  "categorie": "Restauration rapide",
+  "niveau": "BDS – boycott populaire soutenu",
+  "marques": [
+   "Burger King"
+  ],
+  "raison": "Boycott populaire soutenu par le BDS.",
+  "alternatives": [
+   "Restaurants et fast-foods tunisiens locaux"
+  ]
+ },
+ {
+  "nom": "Papa John's",
+  "categorie": "Restauration rapide",
+  "niveau": "BDS – boycott populaire soutenu",
+  "marques": [
+   "Papa John's",
+   "Papa Johns"
+  ],
+  "raison": "Boycott populaire soutenu par le BDS.",
+  "alternatives": [
+   "Pizzerias tunisiennes locales"
+  ]
+ },
+ {
+  "nom": "Pizza Hut",
+  "categorie": "Restauration rapide",
+  "niveau": "BDS – boycott populaire soutenu",
+  "marques": [
+   "Pizza Hut"
+  ],
+  "raison": "Boycott populaire soutenu par le BDS.",
+  "alternatives": [
+   "Pizzerias tunisiennes locales"
+  ]
+ },
+ {
+  "nom": "Domino's Pizza",
+  "categorie": "Restauration rapide",
+  "niveau": "BDS – boycott populaire soutenu",
+  "marques": [
+   "Domino's",
+   "Dominos"
+  ],
+  "raison": "Boycott populaire soutenu par le BDS.",
+  "alternatives": [
+   "Pizzerias tunisiennes locales"
+  ]
+ },
+ {
+  "nom": "Wix",
+  "categorie": "Technologie",
+  "niveau": "BDS – boycott populaire soutenu",
+  "marques": [
+   "Wix"
+  ],
+  "raison": "Entreprise israélienne, boycott populaire soutenu par le BDS.",
+  "alternatives": [
+   "Autres constructeurs de sites web"
+  ]
+ },
+ {
+  "nom": "Google",
+  "categorie": "Technologie",
+  "niveau": "BDS – cible de pression",
+  "marques": [
+   "Google",
+   "YouTube",
+   "Gmail",
+   "Android",
+   "Chrome",
+   "Waze",
+   "Fitbit"
+  ],
+  "raison": "Selon le BDS : contrat Project Nimbus (cloud et IA) avec le gouvernement et l'armée israéliens.",
+  "alternatives": [
+   "DuckDuckGo",
+   "Qwant"
+  ]
+ },
+ {
+  "nom": "Amazon",
+  "categorie": "Technologie",
+  "niveau": "BDS – cible de pression",
+  "marques": [
+   "Amazon",
+   "AWS",
+   "Ring",
+   "Twitch",
+   "Prime Video",
+   "Audible"
+  ],
+  "raison": "Selon le BDS : Project Nimbus avec Google. Boycott quand des alternatives existent.",
+  "alternatives": [
+   "Tunisianet",
+   "MyTek",
+   "Jumia",
+   "Achat direct auprès des vendeurs"
+  ]
+ },
+ {
+  "nom": "Booking.com",
+  "categorie": "Voyage",
+  "niveau": "BDS – cible de pression",
+  "marques": [
+   "Booking",
+   "Booking.com",
+   "Booking Holdings",
+   "Kayak",
+   "Agoda",
+   "Priceline"
+  ],
+  "raison": "Selon le BDS : propose des locations dans des colonies israéliennes (listée à l'ONU). Également listée dans la base de données de l'ONU (colonies).",
+  "alternatives": [
+   "Réservation directe auprès d'hôtels tunisiens",
+   "Agences de voyage tunisiennes"
+  ]
+ },
+ {
+  "nom": "Airbnb",
+  "categorie": "Voyage",
+  "niveau": "BDS – cible de pression",
+  "marques": [
+   "Airbnb"
+  ],
+  "raison": "Selon le BDS : propose des locations dans des colonies israéliennes (listée à l'ONU). Également listée dans la base de données de l'ONU (colonies).",
+  "alternatives": [
+   "Réservation directe auprès d'hôtels tunisiens"
+  ]
+ },
+ {
+  "nom": "Expedia",
+  "categorie": "Voyage",
+  "niveau": "BDS – cible de pression",
+  "marques": [
+   "Expedia",
+   "Hotels.com",
+   "Vrbo",
+   "Trivago"
+  ],
+  "raison": "Selon le BDS : propose des locations dans des colonies israéliennes (listée à l'ONU). Également listée dans la base de données de l'ONU (colonies).",
+  "alternatives": [
+   "Réservation directe auprès d'hôtels tunisiens",
+   "Agences de voyage tunisiennes"
+  ]
+ },
+ {
+  "nom": "Nestlé",
+  "categorie": "Alimentation",
+  "niveau": "Campagnes populaires (hors liste BDS)",
+  "marques": [
+   "Nestlé",
+   "Nestle",
+   "Nescafé",
+   "Nescafe",
+   "Nespresso",
+   "KitKat",
+   "Maggi",
+   "Nido",
+   "Cerelac",
+   "Perrier",
+   "Vittel",
+   "Purina"
+  ],
+  "raison": "Citée dans des listes de boycott diffusées par des campagnes populaires.",
+  "alternatives": [
+   "Café Mahmoud",
+   "Café Chaâbane",
+   "Café Ben Yedder",
+   "Saïda",
+   "Bimo"
+  ]
+ },
+ {
+  "nom": "PepsiCo",
+  "categorie": "Boissons",
+  "niveau": "Campagnes populaires (hors liste BDS)",
+  "marques": [
+   "Pepsi",
+   "7Up",
+   "Mirinda",
+   "Lay's",
+   "Doritos",
+   "Quaker",
+   "Tropicana",
+   "Gatorade"
+  ],
+  "raison": "Citée dans des listes de boycott populaires (a racheté SodaStream).",
+  "alternatives": [
+   "Boga",
+   "Selecto"
+  ]
+ },
+ {
+  "nom": "Danone",
+  "categorie": "Eaux et produits laitiers",
+  "niveau": "Campagnes populaires (hors liste BDS)",
+  "marques": [
+   "Danone",
+   "Evian",
+   "Volvic",
+   "Actimel",
+   "Activia",
+   "Danette",
+   "Badoit"
+  ],
+  "raison": "Citée dans des listes de boycott populaires.",
+  "alternatives": [
+   "Vitalait",
+   "Safia",
+   "Marwa"
+  ]
+ },
+ {
+  "nom": "Mondelez",
+  "categorie": "Alimentation",
+  "niveau": "Campagnes populaires (hors liste BDS)",
+  "marques": [
+   "Mondelez",
+   "Oreo",
+   "Milka",
+   "Toblerone",
+   "Cadbury",
+   "Lu",
+   "Prince"
+  ],
+  "raison": "Citée dans des listes de boycott populaires.",
+  "alternatives": [
+   "Saïda",
+   "Bimo"
+  ]
+ },
+ {
+  "nom": "Unilever",
+  "categorie": "Hygiène et entretien",
+  "niveau": "Campagnes populaires (hors liste BDS)",
+  "marques": [
+   "Unilever",
+   "Lipton",
+   "Knorr",
+   "Dove",
+   "Axe",
+   "Rexona",
+   "Omo",
+   "Signal",
+   "Lifebuoy",
+   "Magnum"
+  ],
+  "raison": "Citée dans des listes de boycott populaires.",
+  "alternatives": [
+   "Produits d'hygiène et d'entretien tunisiens"
+  ]
+ },
+ {
+  "nom": "Procter & Gamble",
+  "categorie": "Hygiène et entretien",
+  "niveau": "Campagnes populaires (hors liste BDS)",
+  "marques": [
+   "Procter & Gamble",
+   "P&G",
+   "Pampers",
+   "Ariel",
+   "Always",
+   "Gillette",
+   "Pantene",
+   "Head & Shoulders",
+   "Oral-B",
+   "Tide",
+   "Fairy"
+  ],
+  "raison": "Pampers et d'autres marques du groupe sont citées dans des listes populaires.",
+  "alternatives": [
+   "Marques tunisiennes ou marques distributeur"
+  ]
+ },
+ {
+  "nom": "L'Oréal",
+  "categorie": "Cosmétiques",
+  "niveau": "Campagnes populaires (hors liste BDS)",
+  "marques": [
+   "L'Oréal",
+   "Loreal",
+   "Garnier",
+   "Maybelline",
+   "Lancôme",
+   "NYX",
+   "Kiehl's",
+   "La Roche-Posay",
+   "Vichy"
+  ],
+  "raison": "Citée dans des listes de boycott populaires.",
+  "alternatives": [
+   "Cosmétiques et savons artisanaux tunisiens"
+  ]
+ },
+ {
+  "nom": "Colgate-Palmolive",
+  "categorie": "Hygiène et entretien",
+  "niveau": "Campagnes populaires (hors liste BDS)",
+  "marques": [
+   "Colgate",
+   "Palmolive",
+   "Protex",
+   "Softlan"
+  ],
+  "raison": "Citée dans des listes de boycott populaires.",
+  "alternatives": [
+   "Produits d'hygiène tunisiens"
+  ]
+ },
+ {
+  "nom": "Starbucks",
+  "categorie": "Restauration rapide",
+  "niveau": "Campagnes populaires (hors liste BDS)",
+  "marques": [
+   "Starbucks"
+  ],
+  "raison": "Visée par des campagnes populaires dans plusieurs pays.",
+  "alternatives": [
+   "Cafés tunisiens locaux"
+  ]
+ },
+ {
+  "nom": "KFC",
+  "categorie": "Restauration rapide",
+  "niveau": "Campagnes populaires (hors liste BDS)",
+  "marques": [
+   "KFC",
+   "Kentucky Fried Chicken"
+  ],
+  "raison": "Visée par des campagnes populaires dans plusieurs pays.",
+  "alternatives": [
+   "Restaurants et fast-foods tunisiens locaux"
+  ]
+ },
+ {
+  "nom": "Zara (Inditex)",
+  "categorie": "Mode",
+  "niveau": "Campagnes populaires (hors liste BDS)",
+  "marques": [
+   "Zara",
+   "Inditex",
+   "Bershka",
+   "Pull&Bear",
+   "Massimo Dutti",
+   "Stradivarius"
+  ],
+  "raison": "Citée dans des listes de boycott populaires.",
+  "alternatives": [
+   "Marques et créateurs tunisiens de prêt-à-porter"
+  ]
+ },
+ {
+  "nom": "H&M",
+  "categorie": "Mode",
+  "niveau": "Campagnes populaires (hors liste BDS)",
+  "marques": [
+   "H&M",
+   "HM"
+  ],
+  "raison": "Citée dans des listes de boycott populaires.",
+  "alternatives": [
+   "Marques et créateurs tunisiens de prêt-à-porter"
+  ]
+ },
+ {
+  "nom": "Ahava",
+  "categorie": "Cosmétiques",
+  "niveau": "Campagnes populaires (hors liste BDS)",
+  "marques": [
+   "Ahava"
+  ],
+  "raison": "Accusée d'être liée à des colonies israéliennes (Ethical Consumer). Également listée dans la base de données de l'ONU (colonies).",
+  "alternatives": [
+   "Cosmétiques et savons artisanaux tunisiens"
+  ]
+ },
+ {
+  "nom": "Barclays",
+  "categorie": "Banque",
+  "niveau": "Campagnes populaires (hors liste BDS)",
+  "marques": [
+   "Barclays"
+  ],
+  "raison": "Citée dans la liste de boycott d'Ethical Consumer.",
+  "alternatives": [
+   "Banques tunisiennes"
+  ]
+ },
+ {
+  "nom": "Puma",
+  "categorie": "Sport",
+  "niveau": "Campagne terminée",
+  "marques": [
+   "Puma"
+  ],
+  "raison": "Le BDS cite Puma parmi ses succès : l'entreprise a mis fin à son parrainage de la fédération israélienne.",
+  "alternatives": [
+   "Pas de boycott actif"
+  ]
+ }
 ]

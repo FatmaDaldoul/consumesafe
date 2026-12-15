@@ -45,7 +45,7 @@
       {% for p in resultats %}
         <div class="carte">
           <h3>{{ p.nom }}</h3>
-          <span class="tag">{{ p.categorie }}</span>
+          <span class="tag">{{ p.categorie }}</span><span class="tag">{{ p.niveau }}</span>
           <p>{{ p.raison }}</p>
           <p>Marques concernées : {{ p.marques | join(", ") }}</p>
           <p class="alt">✅ Alternatives : {{ p.alternatives | join(", ") }}</p>
@@ -64,12 +64,22 @@
         <option value="{{ c }}" {% if c == categorie %}selected{% endif %}>{{ c }}</option>
       {% endfor %}
     </select>
+    <select name="niveau" onchange="this.form.submit()">
+      <option value="">Toutes les sources</option>
+      {% for n in niveaux %}
+        <option value="{{ n }}" {% if n == niveau %}selected{% endif %}>{{ n }}</option>
+      {% endfor %}
+    </select>
   </form>
+  <p>{{ liste | length }} résultat(s) affiché(s)
+  {% if niveau != niveau_onu %}
+    — <a href="/?niveau={{ niveau_onu | urlencode }}">afficher aussi les {{ total_onu }} entreprises de la base ONU</a>
+  {% endif %}</p>
 
   {% for p in liste %}
     <div class="carte">
       <h3>{{ p.nom }}</h3>
-      <span class="tag">{{ p.categorie }}</span>
+      <span class="tag">{{ p.categorie }}</span><span class="tag">{{ p.niveau }}</span>
       <p>{{ p.raison }}</p>
       <p>Marques : {{ p.marques | join(", ") }}</p>
       <p class="alt">Alternatives : {{ p.alternatives | join(", ") }}</p>
@@ -77,9 +87,11 @@
   {% endfor %}
 
   <div class="avertissement">
-    <b>À savoir :</b> il n'existe pas de liste officielle unique. Cette liste indicative s'appuie sur des appels au boycott
-    (mouvement BDS et campagnes populaires) et peut évoluer. Les alternatives tunisiennes sont à vérifier vous-même.
-    Sources : <a href="https://bdsmovement.net/get-involved/what-to-boycott">bdsmovement.net</a>,
+    <b>À savoir :</b> il n'existe pas de liste officielle unique. Cette liste indicative reprend les trois catégories du mouvement BDS (priorité consommateur, boycott populaire soutenu,
+    cible de pression), des campagnes populaires hors liste BDS, et la base de données de l'ONU sur les entreprises actives dans
+    les colonies israéliennes (ce n'est pas un appel au boycott, mais un recensement). Elle peut évoluer. Les alternatives tunisiennes sont à vérifier vous-même.
+    Sources : <a href="https://bdsmovement.net/Guide-to-BDS-Boycott">bdsmovement.net</a>,
+    <a href="https://www.ohchr.org/en/business/bhr-database">Base ONU (OHCHR)</a>,
     <a href="https://www.ethicalconsumer.org/ethical-campaigns-boycotts/palestine-boycott-list">Ethical Consumer</a>.
   </div>
 </main>

@@ -21,3 +21,12 @@ def test_api_verifier():
 
 def test_sante():
     assert app.test_client().get("/sante").status_code == 200
+
+
+def test_base_onu_recherche():
+    assert rechercher("Shufersal")
+    assert rechercher("Motorola")
+
+
+def test_nombre_entrees():
+    assert len(app.test_client().get("/api/produits").get_json()) > 200
