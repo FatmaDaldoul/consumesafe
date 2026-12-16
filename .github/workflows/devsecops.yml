@@ -58,9 +58,10 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - run: docker build -t consumesafe:${{ github.sha }} .
       - name: Scan Trivy
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@57a97c7e7821a5776cebc9bb87c984fa69cba8f1 # 0.35.0
         with:
           image-ref: consumesafe:${{ github.sha }}
+          version: v0.69.3
           severity: CRITICAL
           ignore-unfixed: true
           exit-code: 1
