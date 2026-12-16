@@ -30,3 +30,27 @@ def test_base_onu_recherche():
 
 def test_nombre_entrees():
     assert len(app.test_client().get("/api/produits").get_json()) > 200
+
+
+def test_lu_est_detecte():
+    assert any(p["nom"] == "Mondelez" for p in rechercher("Lu"))
+
+
+def test_saida_avec_nuance():
+    res = rechercher("Saïda")
+    assert any(p["niveau"] == "Marque locale à nuancer" for p in res)
+
+
+def test_boga_signale_la_sfbt():
+    res = rechercher("boga")
+    assert res and "Coca-Cola" in res[0]["raison"]
+
+
+def test_variantes_orthographe():
+    assert rechercher("coca cola")
+    assert rechercher("mcdonalds")
+    assert rechercher("lays")
+
+
+def test_pas_de_faux_positif_court():
+    assert all(p["nom"] != "Mondelez" for p in rechercher("lait"))

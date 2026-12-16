@@ -19,6 +19,9 @@
   .carte h3 { margin:0 0 6px; }
   .tag { display:inline-block; background:var(--gris); border-radius:99px; padding:2px 10px; font-size:.8rem; margin-right:4px; }
   .alt { color:var(--vert); font-weight:600; }
+  .pistes { color:#555; }
+  .note { background:#fffbeb; border:1px solid #fde68a; border-radius:8px; padding:8px 12px; font-size:.9rem; }
+  .carte.local { border-left-color:#d97706; }
   .alerte { background:#fef2f2; border:1px solid #fecaca; color:var(--rouge); padding:12px; border-radius:8px; margin:12px 0; }
   .ok { background:#f0fdf4; border:1px solid #bbf7d0; color:var(--vert); padding:12px; border-radius:8px; margin:12px 0; }
   .avertissement { font-size:.85rem; color:#555; background:var(--gris); padding:12px; border-radius:8px; margin-top:32px; }
@@ -26,6 +29,18 @@
 </style>
 </head>
 <body>
+{% macro carte(p) %}
+        <div class="carte {% if p.niveau == 'Marque locale à nuancer' %}local{% endif %}">
+          <h3>{{ p.nom }}</h3>
+          <span class="tag">{{ p.categorie }}</span><span class="tag">{{ p.niveau }}</span>
+          <p>{{ p.raison }}</p>
+          {% if p.note %}<p class="note">ℹ️ {{ p.note }}</p>{% endif %}
+          {% if p.marques|length > 1 %}<p>Marques concernées : {{ p.marques | join(", ") }}</p>{% endif %}
+          {% if p.alternatives_verifiees %}<p class="alt">✅ Alternative vérifiée : {{ p.alternatives_verifiees | join(" ; ") }}</p>{% endif %}
+          {% if p.alternatives %}<p class="pistes">💡 Pistes (à vérifier vous-même) : {{ p.alternatives | join(", ") }}</p>{% endif %}
+        </div>
+{% endmacro %}
+
 <header>
   <h1>ConsumeSafe</h1>
   <div>Vérifiez un produit et découvrez des alternatives tunisiennes</div>
@@ -42,15 +57,7 @@
     {% endif %}
     {% if resultats %}
       <div class="alerte"><b>⚠ « {{ q }} » figure dans la liste de boycott.</b></div>
-      {% for p in resultats %}
-        <div class="carte">
-          <h3>{{ p.nom }}</h3>
-          <span class="tag">{{ p.categorie }}</span><span class="tag">{{ p.niveau }}</span>
-          <p>{{ p.raison }}</p>
-          <p>Marques concernées : {{ p.marques | join(", ") }}</p>
-          <p class="alt">✅ Alternatives : {{ p.alternatives | join(", ") }}</p>
-        </div>
-      {% endfor %}
+      {% for p in resultats %}{{ carte(p) }}{% endfor %}
     {% elif not israel %}
       <div class="ok">✅ « {{ q }} » n'a pas été trouvé dans notre liste. Cela ne garantit pas qu'il soit exempt de tout appel au boycott.</div>
     {% endif %}
@@ -76,22 +83,19 @@
     — <a href="/?niveau={{ niveau_onu | urlencode }}">afficher aussi les {{ total_onu }} entreprises de la base ONU</a>
   {% endif %}</p>
 
-  {% for p in liste %}
-    <div class="carte">
-      <h3>{{ p.nom }}</h3>
-      <span class="tag">{{ p.categorie }}</span><span class="tag">{{ p.niveau }}</span>
-      <p>{{ p.raison }}</p>
-      <p>Marques : {{ p.marques | join(", ") }}</p>
-      <p class="alt">Alternatives : {{ p.alternatives | join(", ") }}</p>
-    </div>
-  {% endfor %}
+  {% for p in liste %}{{ carte(p) }}{% endfor %}
 
   <div class="avertissement">
-    <b>À savoir :</b> il n'existe pas de liste officielle unique. Cette liste indicative reprend les trois catégories du mouvement BDS (priorité consommateur, boycott populaire soutenu,
-    cible de pression), des campagnes populaires hors liste BDS, et la base de données de l'ONU sur les entreprises actives dans
-    les colonies israéliennes (ce n'est pas un appel au boycott, mais un recensement). Elle peut évoluer. Les alternatives tunisiennes sont à vérifier vous-même.
-    Sources : <a href="https://bdsmovement.net/Guide-to-BDS-Boycott">bdsmovement.net</a>,
+    <b>À savoir :</b> il n'existe pas de liste officielle unique. Cette liste indicative combine : les catégories du mouvement BDS,
+    la liste de l'AGEM (association étudiante) et de l'AFPS (France Palestine Solidarité), des campagnes populaires,
+    et la base de données de l'ONU sur les entreprises actives dans les colonies (un recensement, pas un appel au boycott).
+    Les marques « locales à nuancer » ne figurent sur aucune liste consultée : nous indiquons seulement leurs liens de propriété ou de licence.
+    Les alternatives « vérifiées » citent leur source ; les « pistes » sont à contrôler (actionnariat, licences).
+    Pour aller plus loin : <a href="https://bdsmovement.net/Guide-to-BDS-Boycott">BDS</a>,
     <a href="https://www.ohchr.org/en/business/bhr-database">Base ONU (OHCHR)</a>,
+    <a href="https://www.whoprofits.org">Who Profits</a>,
+    <a href="https://www.france-palestine.org/Produits-et-entreprises-a-boycotter-53174">AFPS</a>,
+    <a href="https://www.agem.quebec/wp-content/uploads/2025/10/Liste_des_marques_boycott_AGEM.pdf">AGEM</a>,
     <a href="https://www.ethicalconsumer.org/ethical-campaigns-boycotts/palestine-boycott-list">Ethical Consumer</a>.
   </div>
 </main>

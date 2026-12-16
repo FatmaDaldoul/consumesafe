@@ -10,9 +10,10 @@
   ],
   "raison": "Selon le BDS : principale société qui extrait le gaz revendiqué par Israël en Méditerranée orientale.",
   "alternatives": [
-   "Agil",
-   "Autres stations tunisiennes"
-  ]
+   "Autres stations-service (vérifiez la marque)"
+  ],
+  "alternatives_verifiees": [],
+  "note": ""
  },
  {
   "nom": "Intel",
@@ -23,10 +24,11 @@
   ],
   "raison": "Selon le BDS : plus grand investisseur étranger en Israël depuis des décennies (usine de Kiryat Gat).",
   "alternatives": [
-   "Tunisianet",
-   "MyTek",
+   "Revendeurs informatiques tunisiens",
    "Logiciels libres (Linux, LibreOffice)"
-  ]
+  ],
+  "alternatives_verifiees": [],
+  "note": ""
  },
  {
   "nom": "Dell",
@@ -39,10 +41,11 @@
   ],
   "raison": "Selon le BDS : fournit serveurs et services à l'armée israélienne (contrat de 150 M$ en 2023).",
   "alternatives": [
-   "Tunisianet",
-   "MyTek",
+   "Revendeurs informatiques tunisiens",
    "Logiciels libres (Linux, LibreOffice)"
-  ]
+  ],
+  "alternatives_verifiees": [],
+  "note": ""
  },
  {
   "nom": "Siemens",
@@ -53,8 +56,11 @@
   ],
   "raison": "Selon le BDS : maître d'œuvre du câble électrique Euro-Asia Interconnector reliant les colonies à l'Europe.",
   "alternatives": [
-   "Autres marques d'électroménager"
-  ]
+   "Revendeurs informatiques tunisiens",
+   "Logiciels libres (Linux, LibreOffice)"
+  ],
+  "alternatives_verifiees": [],
+  "note": ""
  },
  {
   "nom": "HP",
@@ -69,10 +75,11 @@
   ],
   "raison": "Selon le BDS : fournit des technologies au gouvernement, à l'armée, aux prisons et à la police israéliens.",
   "alternatives": [
-   "Tunisianet",
-   "MyTek",
+   "Revendeurs informatiques tunisiens",
    "Logiciels libres (Linux, LibreOffice)"
-  ]
+  ],
+  "alternatives_verifiees": [],
+  "note": ""
  },
  {
   "nom": "Microsoft",
@@ -89,9 +96,11 @@
   ],
   "raison": "Selon le BDS : fournit cloud et IA à l'armée israélienne. Appel au boycott quand des alternatives existent (dont Xbox).",
   "alternatives": [
-   "Linux",
-   "LibreOffice"
-  ]
+   "Revendeurs informatiques tunisiens",
+   "Logiciels libres (Linux, LibreOffice)"
+  ],
+  "alternatives_verifiees": [],
+  "note": ""
  },
  {
   "nom": "Carrefour",
@@ -102,10 +111,10 @@
   ],
   "raison": "Selon le BDS : partenariat franchisé avec des sociétés actives dans les colonies israéliennes.",
   "alternatives": [
-   "Aziza",
-   "Magasin Général",
-   "Monoprix"
-  ]
+   "Commerces de proximité et marchés locaux"
+  ],
+  "note": "À Tunis, des militants ont fermé le magasin de La Marsa en mai 2025 (The New Arab). Monoprix et Géant opèrent en Tunisie sous licence du groupe Casino, à vérifier.",
+  "alternatives_verifiees": []
  },
  {
   "nom": "AXA",
@@ -116,10 +125,10 @@
   ],
   "raison": "Selon le BDS : détient des participations dans des entreprises d'armement liées aux attaques sur Gaza.",
   "alternatives": [
-   "STAR",
-   "COMAR",
-   "GAT Assurances"
-  ]
+   "Assureurs tunisiens (vérifiez leur actionnariat)"
+  ],
+  "alternatives_verifiees": [],
+  "note": ""
  },
  {
   "nom": "Reebok",
@@ -130,8 +139,10 @@
   ],
   "raison": "Selon le BDS : sponsor de la fédération israélienne de football, dont les équipes incluent des colonies.",
   "alternatives": [
-   "Autres marques de sport non ciblées"
-  ]
+   "Autres marques de sport non listées"
+  ],
+  "alternatives_verifiees": [],
+  "note": ""
  },
  {
   "nom": "Disney+ / Marvel",
@@ -146,7 +157,9 @@
   "raison": "Selon le BDS : accusée de promouvoir la propagande israélienne via ses productions.",
   "alternatives": [
    "Autres plateformes et chaînes"
-  ]
+  ],
+  "alternatives_verifiees": [],
+  "note": ""
  },
  {
   "nom": "Teva",
@@ -157,8 +170,10 @@
   ],
   "raison": "Entreprise israélienne de médicaments génériques, ciblée par le BDS.",
   "alternatives": [
-   "Génériques tunisiens (Adwya, Medis, Siphat)"
-  ]
+   "Autres génériques : demandez conseil à votre pharmacien"
+  ],
+  "alternatives_verifiees": [],
+  "note": ""
  },
  {
   "nom": "SodaStream",
@@ -169,9 +184,12 @@
   ],
   "raison": "Selon le BDS : complicité dans le déplacement de communautés bédouines du Naqab.",
   "alternatives": [
-   "Boga",
-   "Selecto"
-  ]
+   "Jus et boissons de petits producteurs tunisiens"
+  ],
+  "alternatives_verifiees": [
+   "Viva (SNBG) : marque tunisienne de boissons gazeuses depuis 1982, selon snbg.com.tn"
+  ],
+  "note": ""
  },
  {
   "nom": "RE/MAX",
@@ -183,8 +201,10 @@
   ],
   "raison": "Selon le BDS : vend des biens dans les colonies israéliennes. Également listée dans la base de données de l'ONU (colonies).",
   "alternatives": [
-   "Agences immobilières tunisiennes"
-  ]
+   "Agences immobilières tunisiennes indépendantes"
+  ],
+  "alternatives_verifiees": [],
+  "note": ""
  },
  {
   "nom": "Produits israéliens",
@@ -195,14 +215,20 @@
    "Product of Israel",
    "Israël",
    "Israel",
-   "Dattes Medjool israéliennes"
+   "Dattes Medjool israéliennes",
+   "Mehadrin",
+   "Jaffa",
+   "Hadiklaim",
+   "Carmel",
+   "Jordan River",
+   "Agrexco"
   ],
-  "raison": "Le BDS appelle à boycotter fruits, légumes et vins israéliens, souvent issus des colonies.",
+  "raison": "Dattes, fruits et légumes, vins étiquetés Israël : l'AFPS et le BDS appellent à les boycotter. Marques de fruits et légumes citées : Mehadrin, Jaffa, Hadiklaim, Carmel, Jordan River.",
   "alternatives": [
-   "Dattes Deglet Nour",
-   "Huile d'olive tunisienne",
-   "Produits agricoles tunisiens"
-  ]
+   "Fruits, légumes et dattes portant l'origine « Tunisie » sur l'étiquette"
+  ],
+  "alternatives_verifiees": [],
+  "note": ""
  },
  {
   "nom": "Moroccanoil",
@@ -213,8 +239,10 @@
   ],
   "raison": "Entreprise israélienne citée dans les guides de boycott (CJPME).",
   "alternatives": [
-   "Huiles et cosmétiques artisanaux tunisiens"
-  ]
+   "Cosmétiques et savons artisanaux tunisiens"
+  ],
+  "alternatives_verifiees": [],
+  "note": ""
  },
  {
   "nom": "Keter",
@@ -222,12 +250,16 @@
   "niveau": "BDS – priorité consommateur",
   "marques": [
    "Keter",
-   "Black & Decker Keter"
+   "Black & Decker Keter",
+   "Allibert",
+   "Curver"
   ],
-  "raison": "Fabricant israélien cité dans les guides de boycott (CJPME).",
+  "raison": "Entreprise israélienne ; deux usines en Cisjordanie selon l'AFPS. Ses marques Allibert et Curver sont aussi visées.",
   "alternatives": [
-   "Mobilier et rangement tunisiens"
-  ]
+   "Mobilier et rangement fabriqués en Tunisie"
+  ],
+  "alternatives_verifiees": [],
+  "note": ""
  },
  {
   "nom": "McDonald's",
@@ -241,8 +273,10 @@
   ],
   "raison": "Selon le BDS : sa franchise en Israël a offert des repas gratuits aux soldats.",
   "alternatives": [
-   "Restaurants et fast-foods tunisiens locaux"
-  ]
+   "Restaurants et cafés indépendants tunisiens"
+  ],
+  "alternatives_verifiees": [],
+  "note": ""
  },
  {
   "nom": "Coca-Cola",
@@ -256,12 +290,21 @@
    "Sprite",
    "Minute Maid",
    "Powerade",
-   "Schweppes"
+   "Schweppes",
+   "Dasani",
+   "Smartwater",
+   "Fuze",
+   "Vitaminwater",
+   "Fairlife",
+   "Fuze Tea"
   ],
-  "raison": "Boycott populaire soutenu par le BDS.",
+  "raison": "Selon l'AGEM : opère sur un territoire palestinien occupé (via son embouteilleur israélien). Boycott populaire soutenu par le BDS.",
   "alternatives": [
-   "Boga",
-   "Selecto"
+   "Jus et boissons de petits producteurs tunisiens"
+  ],
+  "note": "En Tunisie, la SFBT (qui produit aussi Boga, Safia et Marwa) est l'embouteilleur exclusif de Coca-Cola.",
+  "alternatives_verifiees": [
+   "Viva (SNBG) : marque tunisienne de boissons gazeuses depuis 1982, selon snbg.com.tn"
   ]
  },
  {
@@ -269,12 +312,19 @@
   "categorie": "Restauration rapide",
   "niveau": "BDS – boycott populaire soutenu",
   "marques": [
-   "Burger King"
+   "Burger King",
+   "Restaurant Brands International",
+   "RBI",
+   "Tim Hortons",
+   "Popeyes",
+   "Firehouse Subs"
   ],
-  "raison": "Boycott populaire soutenu par le BDS.",
+  "raison": "Boycott populaire soutenu par le BDS. Son groupe, Restaurant Brands International, est aussi cité par l'AGEM (franchises en Israël).",
   "alternatives": [
-   "Restaurants et fast-foods tunisiens locaux"
-  ]
+   "Restaurants et cafés indépendants tunisiens"
+  ],
+  "alternatives_verifiees": [],
+  "note": ""
  },
  {
   "nom": "Papa John's",
@@ -286,8 +336,10 @@
   ],
   "raison": "Boycott populaire soutenu par le BDS.",
   "alternatives": [
-   "Pizzerias tunisiennes locales"
-  ]
+   "Restaurants et cafés indépendants tunisiens"
+  ],
+  "alternatives_verifiees": [],
+  "note": ""
  },
  {
   "nom": "Pizza Hut",
@@ -298,8 +350,10 @@
   ],
   "raison": "Boycott populaire soutenu par le BDS.",
   "alternatives": [
-   "Pizzerias tunisiennes locales"
-  ]
+   "Restaurants et cafés indépendants tunisiens"
+  ],
+  "alternatives_verifiees": [],
+  "note": ""
  },
  {
   "nom": "Domino's Pizza",
@@ -311,8 +365,10 @@
   ],
   "raison": "Boycott populaire soutenu par le BDS.",
   "alternatives": [
-   "Pizzerias tunisiennes locales"
-  ]
+   "Restaurants et cafés indépendants tunisiens"
+  ],
+  "alternatives_verifiees": [],
+  "note": ""
  },
  {
   "nom": "Wix",
@@ -323,8 +379,11 @@
   ],
   "raison": "Entreprise israélienne, boycott populaire soutenu par le BDS.",
   "alternatives": [
-   "Autres constructeurs de sites web"
-  ]
+   "Revendeurs informatiques tunisiens",
+   "Logiciels libres (Linux, LibreOffice)"
+  ],
+  "alternatives_verifiees": [],
+  "note": ""
  },
  {
   "nom": "Google",
@@ -337,13 +396,17 @@
    "Android",
    "Chrome",
    "Waze",
-   "Fitbit"
+   "Fitbit",
+   "Alphabet",
+   "Nest"
   ],
   "raison": "Selon le BDS : contrat Project Nimbus (cloud et IA) avec le gouvernement et l'armée israéliens.",
   "alternatives": [
-   "DuckDuckGo",
-   "Qwant"
-  ]
+   "Revendeurs informatiques tunisiens",
+   "Logiciels libres (Linux, LibreOffice)"
+  ],
+  "alternatives_verifiees": [],
+  "note": ""
  },
  {
   "nom": "Amazon",
@@ -355,15 +418,16 @@
    "Ring",
    "Twitch",
    "Prime Video",
-   "Audible"
+   "Audible",
+   "Kindle"
   ],
   "raison": "Selon le BDS : Project Nimbus avec Google. Boycott quand des alternatives existent.",
   "alternatives": [
-   "Tunisianet",
-   "MyTek",
-   "Jumia",
-   "Achat direct auprès des vendeurs"
-  ]
+   "Revendeurs informatiques tunisiens",
+   "Logiciels libres (Linux, LibreOffice)"
+  ],
+  "alternatives_verifiees": [],
+  "note": ""
  },
  {
   "nom": "Booking.com",
@@ -379,9 +443,10 @@
   ],
   "raison": "Selon le BDS : propose des locations dans des colonies israéliennes (listée à l'ONU). Également listée dans la base de données de l'ONU (colonies).",
   "alternatives": [
-   "Réservation directe auprès d'hôtels tunisiens",
-   "Agences de voyage tunisiennes"
-  ]
+   "Réservation directe auprès d'hôtels et d'agences tunisiens"
+  ],
+  "alternatives_verifiees": [],
+  "note": ""
  },
  {
   "nom": "Airbnb",
@@ -392,8 +457,10 @@
   ],
   "raison": "Selon le BDS : propose des locations dans des colonies israéliennes (listée à l'ONU). Également listée dans la base de données de l'ONU (colonies).",
   "alternatives": [
-   "Réservation directe auprès d'hôtels tunisiens"
-  ]
+   "Réservation directe auprès d'hôtels et d'agences tunisiens"
+  ],
+  "alternatives_verifiees": [],
+  "note": ""
  },
  {
   "nom": "Expedia",
@@ -407,9 +474,10 @@
   ],
   "raison": "Selon le BDS : propose des locations dans des colonies israéliennes (listée à l'ONU). Également listée dans la base de données de l'ONU (colonies).",
   "alternatives": [
-   "Réservation directe auprès d'hôtels tunisiens",
-   "Agences de voyage tunisiennes"
-  ]
+   "Réservation directe auprès d'hôtels et d'agences tunisiens"
+  ],
+  "alternatives_verifiees": [],
+  "note": ""
  },
  {
   "nom": "Nestlé",
@@ -427,16 +495,22 @@
    "Cerelac",
    "Perrier",
    "Vittel",
-   "Purina"
+   "Purina",
+   "Nesquik",
+   "Nestea",
+   "Smarties",
+   "Gerber",
+   "Friskies",
+   "San Pellegrino",
+   "Aero",
+   "Osem"
   ],
-  "raison": "Citée dans des listes de boycott diffusées par des campagnes populaires.",
+  "raison": "Selon l'AGEM : propriétaire d'Osem Investments, entreprise alimentaire israélienne.",
   "alternatives": [
-   "Café Mahmoud",
-   "Café Chaâbane",
-   "Café Ben Yedder",
-   "Saïda",
-   "Bimo"
-  ]
+   "Producteurs et biscuiteries tunisiens indépendants (vérifiez licences et actionnariat)"
+  ],
+  "alternatives_verifiees": [],
+  "note": ""
  },
  {
   "nom": "PepsiCo",
@@ -450,13 +524,29 @@
    "Doritos",
    "Quaker",
    "Tropicana",
-   "Gatorade"
+   "Gatorade",
+   "Brisk",
+   "Mountain Dew",
+   "Cheetos",
+   "Fritos",
+   "Ruffles",
+   "Sunchips",
+   "Rockstar",
+   "Aquafina",
+   "Naked",
+   "Pure Leaf",
+   "Muscle Milk",
+   "Propel",
+   "Sting"
   ],
-  "raison": "Citée dans des listes de boycott populaires (a racheté SodaStream).",
+  "raison": "Selon l'AGEM : opère sur un territoire palestinien occupé ; a racheté SodaStream (entreprise israélienne).",
   "alternatives": [
-   "Boga",
-   "Selecto"
-  ]
+   "Jus et boissons de petits producteurs tunisiens"
+  ],
+  "alternatives_verifiees": [
+   "Viva (SNBG) : marque tunisienne de boissons gazeuses depuis 1982, selon snbg.com.tn"
+  ],
+  "note": ""
  },
  {
   "nom": "Danone",
@@ -471,12 +561,12 @@
    "Danette",
    "Badoit"
   ],
-  "raison": "Citée dans des listes de boycott populaires.",
+  "raison": "Selon l'AGEM : a mené un investissement dans une start-up israélienne de produits laitiers fermentés.",
   "alternatives": [
-   "Vitalait",
-   "Safia",
-   "Marwa"
-  ]
+   "Eaux et laiteries dont vous avez vérifié l'actionnariat"
+  ],
+  "alternatives_verifiees": [],
+  "note": ""
  },
  {
   "nom": "Mondelez",
@@ -489,13 +579,24 @@
    "Toblerone",
    "Cadbury",
    "Lu",
-   "Prince"
+   "Prince",
+   "LU",
+   "TUC",
+   "Tuc",
+   "Ritz",
+   "Chips Ahoy",
+   "Halls",
+   "Tang",
+   "Maynards",
+   "Sour Patch Kids",
+   "Belvita"
   ],
-  "raison": "Citée dans des listes de boycott populaires.",
+  "raison": "Selon l'AGEM : exerce des activités soumises à l'impôt en Israël.",
   "alternatives": [
-   "Saïda",
-   "Bimo"
-  ]
+   "Producteurs et biscuiteries tunisiens indépendants (vérifiez licences et actionnariat)"
+  ],
+  "note": "En Tunisie, Saïda Group fabrique LU, Prince et TUC sous licence (voir la fiche Saïda).",
+  "alternatives_verifiees": []
  },
  {
   "nom": "Unilever",
@@ -515,8 +616,10 @@
   ],
   "raison": "Citée dans des listes de boycott populaires.",
   "alternatives": [
-   "Produits d'hygiène et d'entretien tunisiens"
-  ]
+   "Produits d'hygiène et d'entretien fabriqués en Tunisie"
+  ],
+  "alternatives_verifiees": [],
+  "note": ""
  },
  {
   "nom": "Procter & Gamble",
@@ -533,12 +636,27 @@
    "Head & Shoulders",
    "Oral-B",
    "Tide",
-   "Fairy"
+   "Fairy",
+   "Crest",
+   "Olay",
+   "Vicks",
+   "Braun",
+   "Old Spice",
+   "Downy",
+   "Dawn",
+   "Ivory",
+   "Herbal Essences",
+   "Mr. Clean",
+   "Bounty",
+   "Charmin",
+   "Febreze"
   ],
-  "raison": "Pampers et d'autres marques du groupe sont citées dans des listes populaires.",
+  "raison": "Selon l'AGEM : exerce des activités soumises à l'impôt en Israël.",
   "alternatives": [
-   "Marques tunisiennes ou marques distributeur"
-  ]
+   "Produits d'hygiène et d'entretien fabriqués en Tunisie"
+  ],
+  "alternatives_verifiees": [],
+  "note": ""
  },
  {
   "nom": "L'Oréal",
@@ -558,7 +676,9 @@
   "raison": "Citée dans des listes de boycott populaires.",
   "alternatives": [
    "Cosmétiques et savons artisanaux tunisiens"
-  ]
+  ],
+  "alternatives_verifiees": [],
+  "note": ""
  },
  {
   "nom": "Colgate-Palmolive",
@@ -572,8 +692,10 @@
   ],
   "raison": "Citée dans des listes de boycott populaires.",
   "alternatives": [
-   "Produits d'hygiène tunisiens"
-  ]
+   "Produits d'hygiène et d'entretien fabriqués en Tunisie"
+  ],
+  "alternatives_verifiees": [],
+  "note": ""
  },
  {
   "nom": "Starbucks",
@@ -584,21 +706,28 @@
   ],
   "raison": "Visée par des campagnes populaires dans plusieurs pays.",
   "alternatives": [
-   "Cafés tunisiens locaux"
-  ]
+   "Restaurants et cafés indépendants tunisiens"
+  ],
+  "alternatives_verifiees": [],
+  "note": ""
  },
  {
   "nom": "KFC",
   "categorie": "Restauration rapide",
-  "niveau": "Campagnes populaires (hors liste BDS)",
+  "niveau": "Autres listes (AGEM, associations)",
   "marques": [
    "KFC",
-   "Kentucky Fried Chicken"
+   "Kentucky Fried Chicken",
+   "Yum! Brands",
+   "Yum Brands",
+   "Taco Bell"
   ],
-  "raison": "Visée par des campagnes populaires dans plusieurs pays.",
+  "raison": "Groupe Yum! Brands (KFC, Pizza Hut, Taco Bell), cité par l'AGEM.",
   "alternatives": [
-   "Restaurants et fast-foods tunisiens locaux"
-  ]
+   "Restaurants et cafés indépendants tunisiens"
+  ],
+  "alternatives_verifiees": [],
+  "note": ""
  },
  {
   "nom": "Zara (Inditex)",
@@ -614,8 +743,10 @@
   ],
   "raison": "Citée dans des listes de boycott populaires.",
   "alternatives": [
-   "Marques et créateurs tunisiens de prêt-à-porter"
-  ]
+   "Créateurs et fabricants tunisiens de vêtements"
+  ],
+  "alternatives_verifiees": [],
+  "note": ""
  },
  {
   "nom": "H&M",
@@ -627,8 +758,10 @@
   ],
   "raison": "Citée dans des listes de boycott populaires.",
   "alternatives": [
-   "Marques et créateurs tunisiens de prêt-à-porter"
-  ]
+   "Créateurs et fabricants tunisiens de vêtements"
+  ],
+  "alternatives_verifiees": [],
+  "note": ""
  },
  {
   "nom": "Ahava",
@@ -640,7 +773,9 @@
   "raison": "Accusée d'être liée à des colonies israéliennes (Ethical Consumer). Également listée dans la base de données de l'ONU (colonies).",
   "alternatives": [
    "Cosmétiques et savons artisanaux tunisiens"
-  ]
+  ],
+  "alternatives_verifiees": [],
+  "note": ""
  },
  {
   "nom": "Barclays",
@@ -651,8 +786,10 @@
   ],
   "raison": "Citée dans la liste de boycott d'Ethical Consumer.",
   "alternatives": [
-   "Banques tunisiennes"
-  ]
+   "Banques tunisiennes (vérifiez leur actionnariat)"
+  ],
+  "alternatives_verifiees": [],
+  "note": ""
  },
  {
   "nom": "Puma",
@@ -663,7 +800,242 @@
   ],
   "raison": "Le BDS cite Puma parmi ses succès : l'entreprise a mis fin à son parrainage de la fédération israélienne.",
   "alternatives": [
-   "Pas de boycott actif"
-  ]
+   "Autres marques de sport non listées"
+  ],
+  "alternatives_verifiees": [],
+  "note": ""
+ },
+ {
+  "nom": "Ferrero",
+  "categorie": "Alimentation",
+  "niveau": "Autres listes (AGEM, associations)",
+  "marques": [
+   "Ferrero",
+   "Nutella",
+   "Kinder",
+   "Ferrero Rocher",
+   "Tic Tac",
+   "Mon Chéri",
+   "Raffaello"
+  ],
+  "raison": "Selon l'AGEM : exerce des activités soumises à l'impôt en Israël.",
+  "alternatives_verifiees": [],
+  "alternatives": [
+   "Producteurs et biscuiteries tunisiens indépendants (vérifiez licences et actionnariat)"
+  ],
+  "note": ""
+ },
+ {
+  "nom": "Mars Inc.",
+  "categorie": "Alimentation",
+  "niveau": "Autres listes (AGEM, associations)",
+  "marques": [
+   "Mars",
+   "M&M's",
+   "Snickers",
+   "Twix",
+   "Maltesers",
+   "Skittles",
+   "Bounty",
+   "Pedigree",
+   "Whiskas",
+   "Juicy Fruit",
+   "Hubba Bubba",
+   "Ben's Original"
+  ],
+  "raison": "Selon l'AGEM : opère sur un territoire palestinien occupé.",
+  "alternatives_verifiees": [],
+  "alternatives": [
+   "Producteurs et biscuiteries tunisiens indépendants (vérifiez licences et actionnariat)"
+  ],
+  "note": ""
+ },
+ {
+  "nom": "Keurig Dr Pepper",
+  "categorie": "Boissons",
+  "niveau": "Autres listes (AGEM, associations)",
+  "marques": [
+   "Keurig Dr Pepper",
+   "Dr Pepper",
+   "Canada Dry",
+   "Crush",
+   "Snapple",
+   "A&W",
+   "Mott's",
+   "Keurig"
+  ],
+  "raison": "Selon l'AGEM : opère sur un territoire palestinien occupé (distribué par Coca-Cola au Canada).",
+  "alternatives_verifiees": [
+   "Viva (SNBG) : marque tunisienne de boissons gazeuses depuis 1982, selon snbg.com.tn"
+  ],
+  "alternatives": [
+   "Jus et boissons de petits producteurs tunisiens"
+  ],
+  "note": ""
+ },
+ {
+  "nom": "Eden Springs / Primo Water",
+  "categorie": "Eaux et produits laitiers",
+  "niveau": "Autres listes (AGEM, associations)",
+  "marques": [
+   "Eden Springs",
+   "Château d'eau",
+   "Primo Water",
+   "Cott Corporation",
+   "Sparkletts",
+   "Crystal Rock"
+  ],
+  "raison": "Fournisseur d'eau en bonbonnes implanté dans une colonie du Golan (AFPS) ; groupe cité par l'AGEM.",
+  "alternatives_verifiees": [],
+  "alternatives": [
+   "Eaux et laiteries dont vous avez vérifié l'actionnariat"
+  ],
+  "note": ""
+ },
+ {
+  "nom": "LVMH",
+  "categorie": "Cosmétiques",
+  "niveau": "Autres listes (AGEM, associations)",
+  "marques": [
+   "LVMH",
+   "Sephora",
+   "Louis Vuitton",
+   "Tiffany"
+  ],
+  "raison": "Selon l'AGEM : opère sur un territoire palestinien occupé.",
+  "alternatives_verifiees": [],
+  "alternatives": [
+   "Cosmétiques et savons artisanaux tunisiens"
+  ],
+  "note": ""
+ },
+ {
+  "nom": "LG",
+  "categorie": "Technologie",
+  "niveau": "Autres listes (AGEM, associations)",
+  "marques": [
+   "LG",
+   "LG Electronics"
+  ],
+  "raison": "Selon l'AGEM : exerce des activités soumises à l'impôt en Israël.",
+  "alternatives_verifiees": [],
+  "alternatives": [
+   "Revendeurs informatiques tunisiens",
+   "Logiciels libres (Linux, LibreOffice)"
+  ],
+  "note": ""
+ },
+ {
+  "nom": "Aldo",
+  "categorie": "Mode",
+  "niveau": "Autres listes (AGEM, associations)",
+  "marques": [
+   "Aldo"
+  ],
+  "raison": "Selon l'AGEM : opère sur un territoire palestinien occupé (campagne de la coalition BDS canadienne).",
+  "alternatives_verifiees": [],
+  "alternatives": [
+   "Créateurs et fabricants tunisiens de vêtements"
+  ],
+  "note": ""
+ },
+ {
+  "nom": "Sabra",
+  "categorie": "Alimentation",
+  "niveau": "Autres listes (AGEM, associations)",
+  "marques": [
+   "Sabra",
+   "Strauss"
+  ],
+  "raison": "Selon l'AGEM : a exprimé son soutien à l'État d'Israël et à son armée.",
+  "alternatives_verifiees": [],
+  "alternatives": [
+   "Producteurs et biscuiteries tunisiens indépendants (vérifiez licences et actionnariat)"
+  ],
+  "note": ""
+ },
+ {
+  "nom": "Seacret (Mer Morte)",
+  "categorie": "Cosmétiques",
+  "niveau": "Autres listes (AGEM, associations)",
+  "marques": [
+   "Seacret",
+   "Dead Sea",
+   "Mer Morte"
+  ],
+  "raison": "Cosmétiques de la mer Morte, visés par des campagnes BDS (AGEM).",
+  "alternatives_verifiees": [],
+  "alternatives": [
+   "Cosmétiques et savons artisanaux tunisiens"
+  ],
+  "note": ""
+ },
+ {
+  "nom": "Saïda Group (Saïda, Maestro, Kaiser)",
+  "categorie": "Marques tunisiennes",
+  "niveau": "Marque locale à nuancer",
+  "marques": [
+   "Saïda",
+   "Saida",
+   "Saïd",
+   "Said",
+   "Maestro",
+   "Kaiser",
+   "Fromy",
+   "Sotubi",
+   "Sotuchoc",
+   "Président",
+   "President"
+  ],
+  "raison": "Groupe tunisien (famille Mabrouk) : biscuits, chocolat, fromage. Il fabrique aussi LU, Prince et TUC sous licence de Mondelez, et Président sous franchise de Lactalis. Mondelez détenait 49 % de Sotubi selon Jeune Afrique (2013). Aucune des listes consultées ne cible Saïda elle-même : à vous de décider.",
+  "alternatives_verifiees": [],
+  "alternatives": [],
+  "note": ""
+ },
+ {
+  "nom": "SFBT (Boga, Safia, Marwa)",
+  "categorie": "Marques tunisiennes",
+  "niveau": "Marque locale à nuancer",
+  "marques": [
+   "SFBT",
+   "Boga",
+   "Safia",
+   "Marwa",
+   "Garci",
+   "Melliti",
+   "Cristaline",
+   "Orangina",
+   "Schweppes"
+  ],
+  "raison": "Société tunisienne contrôlée en partie par le groupe français Castel (2017). Elle produit Boga, Safia, Marwa, mais est aussi l'embouteilleur exclusif de Coca-Cola en Tunisie. Aucune liste consultée ne cible Boga elle-même : à vous de décider.",
+  "alternatives_verifiees": [],
+  "alternatives": [],
+  "note": ""
+ },
+ {
+  "nom": "Vitalait",
+  "categorie": "Marques tunisiennes",
+  "niveau": "Marque locale à nuancer",
+  "marques": [
+   "Vitalait",
+   "CLM"
+  ],
+  "raison": "Laiterie tunisienne dont le capital est passé en 2021 au groupe Kaiku Internacional (filiale du groupe suisse Emmi). Non listée par les sources consultées.",
+  "alternatives_verifiees": [],
+  "alternatives": [],
+  "note": ""
+ },
+ {
+  "nom": "Pepsi en Tunisie (distribution)",
+  "categorie": "Marques tunisiennes",
+  "niveau": "Marque locale à nuancer",
+  "marques": [
+   "Cap Distribution",
+   "Varun Beverages"
+  ],
+  "raison": "Les marques Pepsi, Mirinda et 7up sont importées par Cap Distribution. Le groupe Varun Beverages (embouteilleur de PepsiCo) a annoncé en août 2026 une coentreprise en Tunisie.",
+  "alternatives_verifiees": [],
+  "alternatives": [],
+  "note": ""
  }
 ]

@@ -21,20 +21,38 @@ PRODUITS = charger("produits.json") + charger("base_onu.json")
 
 
 def normaliser(texte):
-    """Minuscules, sans accents, sans ponctuation."""
+    """Minuscules, sans accents ni apostrophes, ponctuation remplacée par des espaces."""
     texte = unicodedata.normalize("NFD", texte.lower())
     texte = "".join(c for c in texte if unicodedata.category(c) != "Mn")
-    return re.sub(r"[^a-z0-9 ]", "", texte).strip()
+    texte = texte.replace("'", "").replace("\u2019", "").replace("&", " and ")
+    texte = re.sub(r"[^a-z0-9]+", " ", texte)
+    return texte.strip()
+
+
+def correspond(q, nom):
+    """Vrai si la requête q correspond au nom (déjà normalisés)."""
+    if not q or not nom:
+        return False
+    if q == nom:
+        return True
+    # La marque apparait comme mot entier dans la requete (ex. "biscuit lu")
+    if re.search(r"\b" + re.escape(nom) + r"\b", q):
+        return True
+    # La requete est un mot entier du nom (ex. "cola" dans "coca cola")
+    if re.search(r"\b" + re.escape(q) + r"\b", nom):
+        return True
+    # Debut de mot pour les requetes assez longues (ex. "nesc" -> "nescafe")
+    return len(q) >= 4 and re.search(r"\b" + re.escape(q), nom) is not None
 
 
 def rechercher(requete):
     q = normaliser(requete)
-    if not q:
+    if len(q) < 2:
         return []
     resultats = []
     for p in PRODUITS:
         noms = [p["nom"]] + p["marques"]
-        if any(q in normaliser(n) or normaliser(n) in q for n in noms if normaliser(n)):
+        if any(correspond(q, normaliser(n)) for n in noms):
             resultats.append(p)
     return resultats
 
