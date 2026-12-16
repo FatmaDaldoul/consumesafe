@@ -1,4 +1,4 @@
-import json
+﻿import json
 import re
 import unicodedata
 from pathlib import Path
@@ -8,7 +8,7 @@ from flask import Flask, jsonify, render_template, request
 app = Flask(__name__)
 
 BASE = Path(__file__).parent
-NIVEAU_ONU = "Base de données ONU (colonies)"
+NIVEAU_ONU = "Base de donnÃ©es ONU (colonies)"
 
 
 def charger(nom_fichier):
@@ -16,12 +16,12 @@ def charger(nom_fichier):
         return json.load(f)
 
 
-# Liste principale (BDS + campagnes populaires) puis base de données de l'ONU
+# Liste principale (BDS + campagnes populaires) puis base de donnÃ©es de l'ONU
 PRODUITS = charger("produits.json") + charger("base_onu.json")
 
 
 def normaliser(texte):
-    """Minuscules, sans accents ni apostrophes, ponctuation remplacée par des espaces."""
+    """Minuscules, sans accents ni apostrophes, ponctuation remplacÃ©e par des espaces."""
     texte = unicodedata.normalize("NFD", texte.lower())
     texte = "".join(c for c in texte if unicodedata.category(c) != "Mn")
     texte = texte.replace("'", "").replace("\u2019", "").replace("&", " and ")
@@ -30,7 +30,7 @@ def normaliser(texte):
 
 
 def correspond(q, nom):
-    """Vrai si la requête q correspond au nom (déjà normalisés)."""
+    """Vrai si la requÃªte q correspond au nom (dÃ©jÃ  normalisÃ©s)."""
     if not q or not nom:
         return False
     if q == nom:
@@ -58,7 +58,7 @@ def rechercher(requete):
 
 
 def code_barres_israelien(requete):
-    """Les codes-barres commençant par 729 correspondent à Israël."""
+    """Les codes-barres commenÃ§ant par 729 correspondent Ã  IsraÃ«l."""
     code = requete.strip().replace(" ", "")
     return code.isdigit() and 8 <= len(code) <= 13 and code.startswith("729")
 
@@ -76,7 +76,7 @@ def index():
         p for p in PRODUITS
         if (not categorie or p["categorie"] == categorie)
         and (not niveau or p["niveau"] == niveau)
-        # La base ONU (208 entrées) n'est affichée que si on la demande
+        # La base ONU (208 entrÃ©es) n'est affichÃ©e que si on la demande
         and (niveau == NIVEAU_ONU or p["niveau"] != NIVEAU_ONU)
     ]
 
@@ -114,4 +114,5 @@ def sante():
 
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000)
+    app.run(host="127.0.0.1", port=5000)
+
