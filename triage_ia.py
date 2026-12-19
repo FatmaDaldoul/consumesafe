@@ -17,7 +17,7 @@ from collections import Counter
 
 OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://localhost:11434")
 MODEL = os.environ.get("OLLAMA_MODEL", "llama3.2:3b")
-MAX_LIGNES = 10  # nombre maximal de lignes affichees par section
+MAX_LIGNES = 20  # nombre maximal de lignes affichees par section
 ORDRE = {"CRITICAL": 0, "HIGH": 1, "ERROR": 1, "MEDIUM": 2, "WARNING": 2, "LOW": 3, "INFO": 3, "UNKNOWN": 4}
 
 
@@ -115,7 +115,10 @@ def main():
     top_paquets = ", ".join(p for p, _ in paquets.most_common(4))
     resume_chiffres = ", ".join(f"{n} {g}" for g, n in sorted(gravites.items(), key=lambda x: ORDRE.get(x[0], 9)))
 
-    if outil == "Trivy":
+    if outil == "Trivy" and not a_corriger:
+        action = ("aucune alerte n'est corrigeable aujourd'hui : surveiller les correctifs a venir et "
+                  "reconstruire regulierement l'image pour les recuperer. Ne propose pas de mise a jour precise")
+    elif outil == "Trivy":
         action = ("reconstruire l'image avec une image de base a jour pour les alertes corrigeables, "
                   "surveiller les autres")
     else:
