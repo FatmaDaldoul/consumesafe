@@ -37,7 +37,7 @@ flowchart LR
     F --> J[Falco : détection à l'exécution]
     F --> K[Kubescape : audit NSA/CISA]
     F --> L[K8sGPT + Ollama : diagnostic expliqué]
-    C -.rapport Trivy.-> M[triage_ia.py + Ollama : tri des alertes]
+    B -.-> M[Job Triage IA : Ollama sur le runner, commentaire sur la pull request]
 ```
 
 Le principe est le **shift-left** : les contrôles passent le plus tôt possible, et si l'un échoue, rien n'est publié. Une fois dans le cluster, plusieurs couches se complètent :
@@ -149,6 +149,13 @@ kubectl get imagevalidatingpolicy,validatingpolicy
 
 Kyverno ne contrôle que les **nouveaux** pods : après avoir appliqué la politique de signature, recréer les pods avec `kubectl rollout restart deployment/consumesafe -n consumesafe`.
 
+**Déploiement par digest.** Le manifeste référence l'image par son empreinte (`ghcr.io/fatmadaldoul/consumesafe@sha256:...`) et non par le tag `latest`, qui peut changer sans qu'on le remarque (lors d'un test, les pods tournaient avec un ancien digest alors que `latest` en désignait un autre). À chaque nouvelle version, mettre à jour le digest (il est affiché par `docker buildx imagetools inspect ghcr.io/fatmadaldoul/consumesafe:latest`), puis :
+
+```powershell
+kubectl set image deployment/consumesafe consumesafe=ghcr.io/fatmadaldoul/consumesafe@sha256:<digest> -n consumesafe
+kubectl rollout status deployment/consumesafe -n consumesafe
+```
+
 La politique de signature n'accepte que les images signées (keyless) par le workflow exact `devsecops.yml` de la branche `main` de ce dépôt, avec l'émetteur `https://token.actions.githubusercontent.com`. Si vous reprenez le projet sous un autre compte, **adaptez le champ `subject`** de `k8s/policy-signature.yaml`.
 
 ### 5. Supervision : Prometheus et Grafana
@@ -209,7 +216,7 @@ docker run --rm aquasec/trivy:latest image --format json --severity HIGH,CRITICA
 python triage_ia.py trivy.json
 ```
 
-`triage_ia.py` calcule en Python tout ce qui est déterministe (gravité, correctif disponible ou non, regroupement par identifiant) et ne demande au modèle que de rédiger un court résumé. Cela évite qu'un petit modèle se contredise sur la liste des alertes. Le script refuse toute adresse autre que `http://localhost` ou `http://127.0.0.1` (le pipeline l'exige : voir plus bas).
+`triage_ia.py` calcule en Python tout ce qui est déterministe (gravité, correctif disponible ou non, regroupement par identifiant) et ne demande au modèle que de rédiger un court résumé. Cela évite qu'un petit modèle se contredise sur la liste des alertes. Le script refuse toute adresse autre que `http://localhost` ou `http://127.0.0.1` (le pipeline l'exige : voir plus bas). Le même script tourne dans le pipeline, dans le job `Triage IA (Ollama)`.
 
 ## Démonstration de la sécurité
 
@@ -223,6 +230,7 @@ Chaque ligne est un test réel avec le résultat attendu.
 | Le pod est isolé du réseau | `kubectl exec -n consumesafe deploy/consumesafe -- python -c "import urllib.request as u; print(u.urlopen('http://example.com', timeout=3).status)"` | `Temporary failure in name resolution` (sans la politique : `200`) |
 | Le service reste joignable | `kubectl run tmp --rm -it --restart=Never --image=busybox -n default -- wget -qO- -T 3 http://consumesafe.consumesafe:80/sante` | `{"status":"ok"}` |
 | Une intrusion est détectée | `kubectl exec -it -n consumesafe deploy/consumesafe -- sh` puis `kubectl logs -n falco -l app.kubernetes.io/name=falco -c falco --tail=20` | `A shell was spawned in a container with an attached terminal` |
+| L'IA commente une pull request | Ouvrir une pull request vers `main` | Job `Triage IA (Ollama)` vert et commentaire « Triage IA de securite » dans la PR |
 | L'IA explique un incident | `kubectl run pod-casse --image=image-qui-n-existe-pas:v1` puis `k8sgpt analyze --explain --namespace default` | Erreur de téléchargement d'image expliquée, avec une piste de correction |
 
 Pour nettoyer : `kubectl delete pod pod-casse`.
@@ -249,8 +257,9 @@ Fichier : `.github/workflows/devsecops.yml`, déclenché à chaque `push`.
 | Dépendances | pip-audit | Bibliothèques Python avec vulnérabilités connues |
 | Image | Docker, Trivy, Syft | Construction, scan de vulnérabilités, SBOM |
 | Publication et signature | Cosign (keyless) | Signe l'image publiée sur ghcr.io |
+| Triage IA (consultatif) | Ollama (`llama3.2:1b`) + `triage_ia.py` | Résume les rapports Trivy et Semgrep ; commente la pull request |
 
-Les quatre premiers jobs (tests, secrets, code, dépendances) s'exécutent en parallèle ; le job Image ne démarre que s'ils réussissent tous, et la publication avec signature ne démarre qu'après le job Image. Les actions GitHub sont **épinglées par hash de commit** (par exemple `actions/checkout@11d5960a...`) pour limiter le risque d'attaque sur la chaîne d'approvisionnement.
+Les quatre premiers jobs (tests, secrets, code, dépendances) s'exécutent en parallèle ; le job Image ne démarre que s'ils réussissent tous, et la publication avec signature ne démarre qu'après le job Image. Le job **Triage IA** est indépendant et consultatif (`continue-on-error`) : il ne bloque ni l'image ni la publication. Le job Image échoue sur toute vulnérabilité **CRITICAL** pour laquelle un correctif existe (`severity: CRITICAL`, `ignore-unfixed: true`, `exit-code: 1`) ; les alertes HIGH et celles sans correctif sont signalées mais ne bloquent pas. Les actions GitHub sont **épinglées par hash de commit** (par exemple `actions/checkout@11d5960a...`) pour limiter le risque d'attaque sur la chaîne d'approvisionnement.
 
 La signature est **keyless** : aucune clé à gérer, l'identité du workflow GitHub est attestée par un certificat et enregistrée dans le journal public Rekor. Vérification à la main :
 
@@ -269,7 +278,9 @@ cosign verify ghcr.io/fatmadaldoul/consumesafe:latest `
 - **Kubescape : 80,22 %.** Tous les contrôles qui dépendent de l'application passent. Les 2 échecs concernent le groupe RBAC natif `system:masters` (risque accepté), et 5 contrôles d'infrastructure (Kubelet, chiffrement etcd, journaux d'audit, PSP) ne sont pas évaluables sur k3d.
 - **Falco sous WSL.** Les points de trace du noyau WSL sont incomplets ; la détection fonctionne, mais une protection contre certains contournements (TOCTOU) est réduite.
 - **IA : locale et non décisionnelle.** Le modèle `llama3.2:3b` est petit : il peut se tromper (par exemple classer comme « faux positif » une alerte sans correctif). Son usage est donc cadré : les listes sont calculées par le script, le modèle ne rédige qu'un résumé, et tout résultat est à relire par un humain. K8sGPT signale aussi des faux positifs (par exemple le ConfigMap `kube-root-ca.crt`, créé automatiquement par Kubernetes).
-- **IA et pipeline.** Les runners GitHub ne peuvent pas joindre un Ollama local : le tri IA est donc un script lancé en local sur les rapports, et non un job du pipeline.
+- **IA dans le pipeline.** Un Ollama installé sur le PC n'est pas joignable depuis un runner GitHub : le job `Triage IA` démarre donc son propre Ollama dans un conteneur, avec un très petit modèle (`llama3.2:1b`). Le premier essai a produit un résumé qui inventait la nature des vulnérabilités (« SQL injection », « statut de file d'erreur ») ; le modèle ne reçoit désormais que des comptes (gravité, corrigeable ou non) et ne voit plus les noms de paquets. Ses résumés restent modestes, les listes détaillées étant calculées par le script. L'image `ollama/ollama:latest` n'est pas épinglée par digest.
+- **Un seul build ?** Le job de publication reconstruit l'image au lieu de pousser celle qui a été scannée par Trivy ; construire une seule fois serait plus rigoureux.
+- **Commentaires de PR.** Chaque exécution ajoute un nouveau commentaire à la pull request (pas de mise à jour du précédent).
 - **Politiques limitées à `consumesafe`.** Kyverno et les NetworkPolicies ne s'appliquent qu'à ce namespace, pour ne pas bloquer les composants système.
 - **Cluster local.** La haute disponibilité de Kyverno (au moins 2 réplicas) et la gestion de secrets ne sont pas traitées.
 
