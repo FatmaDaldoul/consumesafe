@@ -12,6 +12,7 @@ Variables facultatives : OLLAMA_URL (defaut http://localhost:11434), OLLAMA_MODE
 import json
 import os
 import sys
+import urllib.parse
 import urllib.request
 from collections import Counter
 
@@ -82,11 +83,20 @@ def section(titre, groupes):
     return f"### {titre}\n\n{corps}{suite}\n"
 
 
+def verifier_url_locale(url):
+    """Securite : on ne contacte qu'un Ollama local, en http (jamais file:// ni un serveur distant)."""
+    analyse = urllib.parse.urlparse(url)
+    if analyse.scheme != "http" or analyse.hostname not in ("localhost", "127.0.0.1"):
+        sys.exit("OLLAMA_URL doit etre de la forme http://localhost:PORT ou http://127.0.0.1:PORT (securite).")
+
+
 def demander_ollama(prompt):
+    verifier_url_locale(OLLAMA_URL)
     corps = json.dumps({"model": MODEL, "prompt": prompt, "stream": False}).encode("utf-8")
     req = urllib.request.Request(OLLAMA_URL + "/api/generate", data=corps,
                                  headers={"Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=600) as rep:
+    # URL validee par verifier_url_locale (http + localhost uniquement) : exception acceptee
+    with urllib.request.urlopen(req, timeout=600) as rep:  # nosemgrep: python.lang.security.audit.dynamic-urllib-use-detected.dynamic-urllib-use-detected
         return json.loads(rep.read().decode("utf-8")).get("response", "").strip()
 
 
