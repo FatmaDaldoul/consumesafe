@@ -103,3 +103,63 @@ jobs:
       - uses: sigstore/cosign-installer@398d4b0eeef1380460a10c8013a76f728fb906ac # v3
       - name: Signer l'image
         run: cosign sign --yes "${IMAGE}@${{ steps.push.outputs.digest }}"
+
+  # Triage IA : un petit LLM local (Ollama dans un conteneur) resume les rapports Trivy et Semgrep.
+  # Ce job est consultatif : il ne bloque ni l'image ni la publication (continue-on-error).
+  triage-ia:
+    name: Triage IA (Ollama)
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      pull-requests: write
+    env:
+      OLLAMA_MODEL: llama3.2:1b
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Build de l'image a analyser
+        run: docker build -t consumesafe:${{ github.sha }} .
+      - name: Rapport Trivy (JSON, HIGH et CRITICAL)
+        uses: aquasecurity/trivy-action@57a97c7e7821a5776cebc9bb87c984fa69cba8f1 # 0.35.0
+        with:
+          image-ref: consumesafe:${{ github.sha }}
+          version: v0.69.3
+          format: json
+          output: trivy.json
+          severity: HIGH,CRITICAL
+          exit-code: "0"
+      - name: Rapport Semgrep (JSON)
+        run: |
+          pip install semgrep
+          semgrep scan --config auto --json --output semgrep.json
+      - name: Demarrer Ollama (conteneur) et telecharger le modele
+        run: |
+          docker run -d --name ollama -p 127.0.0.1:11434:11434 ollama/ollama:latest
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:11434/ > /dev/null && break; sleep 2; done
+          docker exec ollama ollama pull "$OLLAMA_MODEL"
+      - name: Triage IA des rapports
+        run: |
+          python3 triage_ia.py trivy.json
+          python3 triage_ia.py semgrep.json
+      - name: Assembler le rapport
+        run: |
+          {
+            echo "## Triage IA de securite (modele local ${OLLAMA_MODEL}, execute dans le pipeline)"
+            echo
+            found=0
+            for f in triage_ia_trivy.md triage_ia_semgrep.md; do
+              if [ -f "$f" ]; then cat "$f"; echo; found=1; fi
+            done
+            if [ "$found" = 0 ]; then
+              echo "Aucune alerte a trier dans les rapports Trivy (HIGH et CRITICAL) et Semgrep."
+            fi
+          } | head -c 60000 > comment.md
+          cat comment.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Commenter la pull request
+        if: github.event_name == 'pull_request'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: gh pr comment "$PR_NUMBER" --body-file comment.md
