@@ -121,8 +121,6 @@ def main():
     a_corriger = [g for g in groupes if g["corrigeable"]]
     a_surveiller = [g for g in groupes if not g["corrigeable"]]
     gravites = Counter(g["gravite"] for g in groupes)
-    paquets = Counter(p for g in groupes for p in g["paquets"])
-    top_paquets = ", ".join(p for p, _ in paquets.most_common(4))
     resume_chiffres = ", ".join(f"{n} {g}" for g, n in sorted(gravites.items(), key=lambda x: ORDRE.get(x[0], 9)))
 
     if outil == "Trivy" and not a_corriger:
@@ -136,12 +134,13 @@ def main():
     prompt = (
         f"Tu es un ingenieur DevSecOps. Un scan {outil} d'une application Flask ConsumeSafe "
         f"(conteneur non-root) a trouve {len(groupes)} alertes distinctes : {resume_chiffres}. "
-        f"{len(a_corriger)} ont un correctif publie, {len(a_surveiller)} n'en ont pas encore. "
-        f"Elements les plus touches : {top_paquets}.\n"
+        f"{len(a_corriger)} ont un correctif publie, {len(a_surveiller)} n'en ont pas encore.\n"
         "Ecris en francais, en 3 phrases maximum : (1) le niveau de risque global ; "
         "(2) l'action recommandee (" + action + "). "
-        "Regles : ne cite aucun identifiant CVE ni aucun numero de version ; ne dis jamais qu'une alerte "
-        "sans correctif est un faux positif, elle reste un vrai risque.\n")
+        "Regles : ne cite aucun identifiant CVE, aucun numero de version et aucun nom de paquet ; "
+        "ne decris jamais la nature technique des vulnerabilites (tu ne la connais pas, elle est dans la liste "
+        "calculee par le script) ; ne dis jamais qu'une alerte sans correctif est un faux positif, "
+        "elle reste un vrai risque.\n")
 
     print(f"{len(groupes)} alertes distinctes {outil} ({len(items)} lignes), resume par {MODEL}...\n")
     try:
