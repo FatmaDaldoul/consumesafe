@@ -29,7 +29,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: consumesafe
-          image: ghcr.io/fatmadaldoul/consumesafe:latest
+          image: ghcr.io/fatmadaldoul/consumesafe@sha256:c77a57bc486bde9a90c469871b9dff44d32db6a14930c8600a75fc9636499aac
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 5000
